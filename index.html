@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #7a003c, #1a000d);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: #fff5f7;
+            color: #4a332d;
+            padding: 30px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+        .tree { width: 100%; max-width: 250px; margin: 10px 0; }
+        .timer-text { font-size: 0.9rem; margin-top: 15px; color: #7d5a50; }
+        #timer { font-weight: bold; color: #d81b60; font-size: 1.1rem; }
+        
+        .code-container {
+            background: #0d1117;
+            padding: 20px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 350px;
+            margin-top: 25px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            border: 1px solid #30363d;
+        }
+    </style>
+</head>
+<body>
+
+    <h2 style="font-weight: 300; letter-spacing: 2px;">ALEX DEV</h2>
+
+    <div class="card">
+        <p style="text-align: left;">Para el amor de mi vida:</p>
+        <p style="text-align: left; font-style: italic;">Si pudiera elegir...</p>
+        
+        <img src="https://cdni.iconscout.com/illustration/premium/thumb/heart-tree-illustration-download-in-svg-png-gif-file-formats--love-romance-valentines-day-nature-pack-holiday-illustrations-5011663.png" class="tree">
+
+        <p class="timer-text">Mi amor por ti comenzó hace...</p>
+        <div id="timer">Calculando...</div>
+    </div>
+
+    <div class="code-container">
+        <span style="color: #ff7b72;">.San_Valentin</span> { <br>
+        &nbsp;&nbsp;position: <span style="color: #79c0ff;">absolute</span>;<br>
+        &nbsp;&nbsp;font-family: <span style="color: #a5d6ff;">"Te Amo"</span>;<br>
+        &nbsp;&nbsp;height: <span style="color: #ffa657;">var(--letter-love)</span>;<br>
+        &nbsp;&nbsp;background: <span style="color: #ffa657;">var(--letter)</span>;<br>
+        }
+    </div>
+
+    <script>
+        // CAMBIA ESTA FECHA: (Año, Mes-1, Día) 
+        // Ejemplo: 14 de Febrero 2024 sería (2024, 1, 14)
+        const startDate = new Date(2024, 1, 14); 
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timer').innerHTML = 
+                `${d} días ${h} horas ${m} min ${s} seg`;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
